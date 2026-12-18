@@ -2,9 +2,12 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DUk6Pp2OlQxUfp+jqhPdxyWYgYKiB0+QXbvySnFQJLw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <script src="recursos/antimarco.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comparativos y Superlativos en Inglés 📚</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="recursos/fuentes.css">
     <style>
         /* Variables de color para una paleta más suave y pedagógica */
         :root {
@@ -423,8 +426,8 @@
             <h2>🎯 ¡Pon a Prueba tus Habilidades! 🎯</h2>
             <p style="font-size: 1em; margin-bottom: 20px;">Haz clic en los botones para practicar y ver ejemplos. (¡El quiz es sobre comparativos!)</p>
             
-            <button class="quiz-button" onclick="startQuiz()">🎮 Comenzar Quiz</button>
-            <button class="quiz-button" onclick="showRandomExample()">🎲 Ejemplo Aleatorio</button>
+            <button class="quiz-button" data-accion="startQuiz">🎮 Comenzar Quiz</button>
+            <button class="quiz-button" data-accion="showRandomExample">🎲 Ejemplo Aleatorio</button>
             
             <div id="quiz-area" style="margin-top: 20px;"></div>
         </div>
@@ -525,7 +528,7 @@
                     <h3 style="color: var(--header-color); margin-bottom: 20px;">Pregunta ${currentQuestionIndex + 1}/${quizQuestions.length}</h3>
                     <p style="font-size: 1.1em; margin-bottom: 20px; font-weight: bold;">${question.question}</p>
                     ${question.options.map((option, index) => 
-                        `<button class="quiz-button" onclick="checkAnswer(${index})" style="display: block; margin: 10px auto;">${option}</button>`
+                        `<button class="quiz-button" data-accion="checkAnswer" data-arg="${index}" style="display: block; margin: 10px auto;">${option}</button>`
                     ).join('')}
                 </div>
             `;
@@ -550,7 +553,7 @@
                     <br><br>
                     ${question.explanation}
                     <br><br>
-                    <button class="quiz-button" onclick="nextQuestion()">Siguiente →</button>
+                    <button class="quiz-button" data-accion="nextQuestion">Siguiente →</button>
                 </div>
             `;
         }
@@ -584,7 +587,7 @@
                     <p style="font-size: 1.3em; margin: 20px 0;">Puntuación: ${score}/${quizQuestions.length}</p>
                     <p style="font-size: 1.1em;">${message}</p>
                     <br>
-                    <button class="quiz-button" onclick="startQuiz()">🔄 Intentar de Nuevo</button>
+                    <button class="quiz-button" data-accion="startQuiz">🔄 Intentar de Nuevo</button>
                 </div>
             `;
         }
@@ -596,7 +599,7 @@
                 <div style="background: var(--rule-card-border-2); color: var(--text-dark); padding: 25px; border-radius: 12px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                     <h3>🎲 Ejemplo Aleatorio 🎲</h3>
                     <p style="font-size: 1.2em; margin: 20px 0; font-weight: bold;">${randomExample}</p>
-                    <button class="quiz-button" onclick="showRandomExample()">🎲 Otro Ejemplo</button>
+                    <button class="quiz-button" data-accion="showRandomExample">🎲 Otro Ejemplo</button>
                 </div>
             `;
         }
@@ -609,6 +612,15 @@
                     e.target.style.transform = '';
                 }, 100);
             }
+        });
+        // Botones: un único escuchador en vez de onclick="..." en el HTML, para que la
+        // política de seguridad pueda bloquear cualquier código metido dentro de la página.
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-accion]');
+            if (!b) return;
+            const acciones = { startQuiz, showRandomExample, nextQuestion, checkAnswer };
+            const f = acciones[b.dataset.accion];
+            if (f) f(b.dataset.arg !== undefined ? Number(b.dataset.arg) : undefined);
         });
     </script>
 </body>

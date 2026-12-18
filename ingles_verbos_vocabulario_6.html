@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3aKyr5KUQThpuFBgivafOboVBvwV31EJnYbJgWLS9A8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <script src="recursos/antimarco.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Verbs & Words · Inglés 6º</title>
 <style>
@@ -1280,11 +1283,54 @@ function renderStudyTable(){
    ============================================================ */
 const STORAGE_KEY='verbs_words_6_progreso';
 
+
+/* Seguridad: lo guardado en el navegador se trata como dato no fiable, porque cualquier
+   otra página del mismo dominio (carlosmera10.github.io) puede escribir en él. Al cargarlo
+   solo se conservan números y valores conocidos; así nada de lo guardado puede acabar
+   ejecutándose como código al pintarlo en pantalla. */
+function numSeguro(v){ v=Number(v); return Number.isFinite(v) && v>=0 ? Math.min(v, 1e9) : 0; }
+function textoSeguro(v, max){ return typeof v==='string' ? v.slice(0, max) : ''; }
+function esObjeto(v){ return !!v && typeof v==='object' && !Array.isArray(v); }
+function sanearTabla(fuente, ids){
+  const out={};
+  ids.forEach(id=>{
+    const x=esObjeto(fuente) && Object.prototype.hasOwnProperty.call(fuente,id) ? fuente[id] : null;
+    out[id]={correctas: esObjeto(x)?numSeguro(x.correctas):0, total: esObjeto(x)?numSeguro(x.total):0};
+  });
+  return out;
+}
+function sanearSesiones(lista, extra){
+  if(!Array.isArray(lista)) return [];
+  return lista.slice(-50).filter(esObjeto).map(s=>Object.assign({
+    fecha: textoSeguro(s.fecha, 40),
+    correct: numSeguro(s.correct),
+    total: numSeguro(s.total),
+    score10: Math.min(10, numSeguro(s.score10))
+  }, extra(s)));
+}
+function sanearProgreso(raw){
+  const limpio={};
+  ['nico','carlota'].forEach(c=>{
+    const p=raw[c];
+    const porItem={};
+    if(esObjeto(p.porItem)) Object.keys(p.porItem).forEach(k=>{
+      const x=p.porItem[k];
+      if(Object.prototype.hasOwnProperty.call(ITEM_MAP,k) && esObjeto(x)) porItem[k]={c:numSeguro(x.c), t:numSeguro(x.t)};
+    });
+    limpio[c]={
+      porBloque: sanearTabla(p.porBloque, BLOCKS.map(b=>b.id)),
+      porItem,
+      sesiones: sanearSesiones(p.sesiones, s=>({modo: textoSeguro(s.modo, 80)}))
+    };
+  });
+  return limpio;
+}
+
 function loadProgress(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
-    state.progreso = (parsed && parsed.nico && parsed.carlota) ? parsed : defaultProgreso();
+    state.progreso = (esObjeto(parsed) && esObjeto(parsed.nico) && esObjeto(parsed.carlota)) ? sanearProgreso(parsed) : defaultProgreso();
   }catch(e){
     state.progreso = defaultProgreso();
   }

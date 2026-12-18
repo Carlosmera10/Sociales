@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700&display=swap');
+@import url('recursos/fuentes.css');
 
 body {
     font-family: 'Nunito', sans-serif;
     background-color: #f4f4f4;
-    background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    background-image: url('recursos/madera.svg');
     color: #333;
     display: flex;
     justify-content: center;

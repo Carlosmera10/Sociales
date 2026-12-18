@@ -2,10 +2,13 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-I4E15wlV5wCTsjbbumazjl+5durKJ7Ty5h8chsq/wzE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <script src="recursos/antimarco.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flashcards de Verbos Irregulares con Audio</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        @import url('recursos/fuentes.css');
 
         :root {
             --bg-color: #f0f4f8;
@@ -415,7 +418,17 @@
         // --- 4. FUNCIONES ---
 
         const saveProgress = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(unknownVerbs));
-        const loadProgress = () => JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        // Seguridad: lo guardado se trata como dato no fiable (otra página del mismo dominio
+        // puede escribir en él). Solo se aceptan verbos que existen en la lista de la app.
+        const loadProgress = () => {
+            let guardado;
+            try { guardado = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return []; }
+            if (!Array.isArray(guardado)) return [];
+            const vistos = new Set();
+            return guardado
+                .map(v => v && typeof v === 'object' ? verbs.find(x => x.infinitive === v.infinitive) : null)
+                .filter(v => v && !vistos.has(v.infinitive) && vistos.add(v.infinitive));
+        };
         const clearProgress = () => {
              // Usaremos un modal personalizado en el futuro, por ahora un simple confirm.
             if (window.confirm("¿Estás seguro de que quieres borrar todo tu progreso de repaso? Esta acción no se puede deshacer.")) {
@@ -479,6 +492,8 @@
         
         const handleAnswer = (isKnown) => {
             const currentVerb = currentDeck[currentIndex];
+            // Evita contar dos veces la misma tarjeta si se pulsa otra vez durante la animación.
+            if (!currentVerb || card.classList.contains('is-exiting')) return;
             if (!isKnown) {
                 sessionUnknownVerbs.push(currentVerb);
                 if (!unknownVerbs.some(v => v.infinitive === currentVerb.infinitive)) {
