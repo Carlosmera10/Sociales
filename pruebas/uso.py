@@ -85,7 +85,7 @@ def sesion_completa(nav, nombre, clave, jugar):
 def jugar_tarjetas_progreso(pg):
     """CronoVerbo, Viajapalabras y Verbs & Words: perfil, empezar y contestar hasta el final."""
     pg.click('#btn-go-config')
-    pg.locator('[data-child="nico"]:visible').first.click()
+    pg.locator('[data-child="nino"]:visible').first.click()
     pg.click('#btn-start-game')
     for _ in range(300):
         if pg.locator('#screen-summary').is_visible():
@@ -114,8 +114,35 @@ def main():
             ('ingles_verbos_vocabulario_6.html', 'verbs_words_6_progreso'),
         ):
             datos, _ = sesion_completa(nav, pagina, clave, jugar_tarjetas_progreso)
-            ses = (datos or {}).get('nico', {}).get('sesiones', [])
+            ses = (datos or {}).get('nino', {}).get('sesiones', [])
             ok(f'{pagina}: la sesión queda registrada con nota', len(ses) == 1 and isinstance(ses[0].get('score10'), (int, float)), str(ses)[:120])
+
+        print('3. Progreso guardado con el formato antiguo (otros nombres de perfil)')
+        for pagina, clave, tabla in (
+            ('lengua_app_conjugaciones.html', 'cronoverbo_progreso', 'porTiempo'),
+            ('ingles_vocabulario_esencial.html', 'viajapalabras_progreso', 'porBloque'),
+            ('ingles_verbos_vocabulario_6.html', 'verbs_words_6_progreso', 'porBloque'),
+        ):
+            ses = lambda n: [{'fecha': '2026-11-0%dT10:00:00Z' % (i + 1), 'correct': 8, 'total': 10, 'score10': 8} for i in range(n)]
+            antiguo = {'perfil_a': {tabla: {}, 'sesiones': ses(2)}, 'perfil_b': {tabla: {}, 'sesiones': ses(1)}}
+            ctx = nav.new_context(viewport={'width': 390, 'height': 844})
+            preparar(ctx, [])
+            ctx.add_init_script('localStorage.setItem(%s, %s)' % (json.dumps(clave), json.dumps(json.dumps(antiguo))))
+            pg = ctx.new_page()
+            errores = []
+            pg.on('pageerror', lambda e: errores.append(str(e)[:120]))
+            pg.goto(url(pagina), wait_until='load')
+            pg.wait_for_timeout(200)
+            texto = pg.evaluate('document.body.innerText')
+            pg.click('#btn-go-progress')
+            cuenta = []
+            for perfil in ('nino', 'nina'):
+                pg.locator(f'#progress-child-row [data-child="{perfil}"]').click()
+                pg.wait_for_timeout(100)
+                cuenta.append(pg.locator('#progress-content .session-row').count())
+            ok(f'{pagina}: conserva el progreso antiguo (Niño 2 sesiones, Niña 1) y muestra «Niño» y «Niña»',
+               cuenta == [2, 1] and 'Niño' in texto and 'Niña' in texto and not errores, f'{cuenta} {errores}')
+            ctx.close()
 
         def tarjetas(pg):
             pg.click('.session-size-btn[data-size="10"]')

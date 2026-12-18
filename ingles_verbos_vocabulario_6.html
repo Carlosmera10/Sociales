@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3aKyr5KUQThpuFBgivafOboVBvwV31EJnYbJgWLS9A8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cmGxr10U9wU5ZJkyMlzD1S7OLugll/Z45xH0YhnCwa4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <script src="recursos/antimarco.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -150,8 +150,8 @@
   .mood-btn .mood-sub{ font-size:11px; color:var(--ink-soft); text-align:center; }
   .mood-btn.selected{ border-color:var(--accent); background:var(--accent-tint); }
   .mood-btn.selected .mood-name{ color:var(--accent); }
-  .mood-btn[data-child="carlota"].selected{ border-color:var(--c3); background:var(--c3-tint); }
-  .mood-btn[data-child="carlota"].selected .mood-name{ color:var(--c3); }
+  .mood-btn[data-child="nina"].selected{ border-color:var(--c3); background:var(--c3-tint); }
+  .mood-btn[data-child="nina"].selected .mood-name{ color:var(--c3); }
 
   .toggle-row{ display:flex; align-items:center; gap:12px; cursor:pointer; }
   .toggle-row input{ width:22px; height:22px; accent-color:var(--accent); flex-shrink:0; }
@@ -317,8 +317,8 @@
     </div>
 
     <div class="stat-row">
-      <div class="stat-chip"><span class="stat-num" id="home-score-nico">—</span><span class="stat-label">Nico · última nota</span></div>
-      <div class="stat-chip"><span class="stat-num" id="home-score-carlota">—</span><span class="stat-label">Carlota · última nota</span></div>
+      <div class="stat-chip"><span class="stat-num" id="home-score-nino">—</span><span class="stat-label">Niño · última nota</span></div>
+      <div class="stat-chip"><span class="stat-num" id="home-score-nina">—</span><span class="stat-label">Niña · última nota</span></div>
     </div>
 
     <div class="button-stack">
@@ -340,11 +340,11 @@
     <div class="config-block">
       <h3 class="config-title">1 · ¿Quién repasa?</h3>
       <div class="mood-row" id="child-select-row">
-        <button type="button" class="mood-btn selected" data-child="nico">
-          <span class="mood-icon">🦊</span><span class="mood-name">Nico</span>
+        <button type="button" class="mood-btn selected" data-child="nino">
+          <span class="mood-icon">🦊</span><span class="mood-name">Niño</span>
         </button>
-        <button type="button" class="mood-btn" data-child="carlota">
-          <span class="mood-icon">🦉</span><span class="mood-name">Carlota</span>
+        <button type="button" class="mood-btn" data-child="nina">
+          <span class="mood-icon">🦉</span><span class="mood-name">Niña</span>
         </button>
       </div>
     </div>
@@ -444,7 +444,7 @@
       <div class="mini-porthole" id="mini-porthole"><span id="mini-porthole-icon">🇬🇧</span></div>
       <div class="game-stats">
         <span id="game-progress-label">1 / 10</span>
-        <span class="game-child-pill" id="game-child-pill">Nico</span>
+        <span class="game-child-pill" id="game-child-pill">Niño</span>
       </div>
     </header>
     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -508,8 +508,8 @@
       <h2>Mi diario de viaje</h2>
     </header>
     <div class="chip-row" id="progress-child-row">
-      <button class="chip" data-child="nico">Nico</button>
-      <button class="chip" data-child="carlota">Carlota</button>
+      <button class="chip" data-child="nino">Niño</button>
+      <button class="chip" data-child="nina">Niña</button>
     </div>
     <div id="progress-content" style="display:flex;flex-direction:column;gap:16px;"></div>
     <button class="reset-btn" id="btn-reset">Borrar el progreso de este niño</button>
@@ -730,14 +730,14 @@ const ITEMS = VERBS.concat(WORDS);
 const ITEM_MAP = {};
 ITEMS.forEach(it=> ITEM_MAP[it.key]=it);
 
-const CHILD_NAME = {nico:'Nico', carlota:'Carlota'};
+const CHILD_NAME = {nino:'Niño', nina:'Niña'};
 
 /* ============================================================
    ESTADO
    ============================================================ */
 const state = {
   config:{
-    child:'nico',
+    child:'nino',
     who:'adult',
     blocks:new Set(BLOCKS.map(b=>b.id)),
     vmode:'forms',
@@ -745,8 +745,8 @@ const state = {
     count:10,
     weak:false
   },
-  game:{ questions:[], index:0, correct:0, misses:[], blockStats:{}, child:'nico', locked:false, modeLabel:'', self:false, revealed:true },
-  ui:{ progressChild:'nico' },
+  game:{ questions:[], index:0, correct:0, misses:[], blockStats:{}, child:'nino', locked:false, modeLabel:'', self:false, revealed:true },
+  ui:{ progressChild:'nino' },
   progreso:null,
   soundOn:true
 };
@@ -757,7 +757,7 @@ function defaultChildProgreso(){
   return { porBloque, porItem:{}, sesiones:[] };
 }
 function defaultProgreso(){
-  return { nico: defaultChildProgreso(), carlota: defaultChildProgreso() };
+  return { nino: defaultChildProgreso(), nina: defaultChildProgreso() };
 }
 
 /* ============================================================
@@ -1310,7 +1310,7 @@ function sanearSesiones(lista, extra){
 }
 function sanearProgreso(raw){
   const limpio={};
-  ['nico','carlota'].forEach(c=>{
+  ['nino','nina'].forEach(c=>{
     const p=raw[c];
     const porItem={};
     if(esObjeto(p.porItem)) Object.keys(p.porItem).forEach(k=>{
@@ -1329,12 +1329,17 @@ function sanearProgreso(raw){
 function loadProgress(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
-    state.progreso = (esObjeto(parsed) && esObjeto(parsed.nico) && esObjeto(parsed.carlota)) ? sanearProgreso(parsed) : defaultProgreso();
+    const parsed0 = raw ? JSON.parse(raw) : null;
+    // El progreso antiguo usaba otros nombres para los dos perfiles: se pasa a «nino» y «nina»
+    // respetando el orden (primer perfil = Niño, segundo = Niña), sin perder nada.
+    const k0 = esObjeto(parsed0) ? Object.keys(parsed0) : [];
+    const parsed = (k0.length === 2 && !('nino' in parsed0) && !('nina' in parsed0))
+      ? {nino: parsed0[k0[0]], nina: parsed0[k0[1]]} : parsed0;
+    state.progreso = (esObjeto(parsed) && esObjeto(parsed.nino) && esObjeto(parsed.nina)) ? sanearProgreso(parsed) : defaultProgreso();
   }catch(e){
     state.progreso = defaultProgreso();
   }
-  ['nico','carlota'].forEach(c=>{
+  ['nino','nina'].forEach(c=>{
     const p=state.progreso[c];
     if(!p.porBloque) p.porBloque={};
     BLOCKS.forEach(b=>{ if(!p.porBloque[b.id]) p.porBloque[b.id]={correctas:0,total:0}; });
@@ -1353,8 +1358,8 @@ function bestScore(child){ const a=state.progreso[child].sesiones; return a.leng
 
 function renderHomeStats(){
   if(!state.progreso) return;
-  document.getElementById('home-score-nico').textContent=fmtScore(lastScore('nico'));
-  document.getElementById('home-score-carlota').textContent=fmtScore(lastScore('carlota'));
+  document.getElementById('home-score-nino').textContent=fmtScore(lastScore('nino'));
+  document.getElementById('home-score-nina').textContent=fmtScore(lastScore('nina'));
 }
 
 function card(title){

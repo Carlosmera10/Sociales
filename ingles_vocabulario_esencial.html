@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ika9uQ3PY/LxdxjuUMndpDm0N3+YURhoTLbYv3HD3LQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nr2wnwwgZKfCkX4KRMhrA7Sj4m2LPHXc+WTcXxxkKdI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <script src="recursos/antimarco.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -175,10 +175,10 @@
   .mood-btn .mood-sub{ font-size:11px; color:var(--ink-soft); text-align:center; }
   .mood-btn[data-dir].selected{ border-color:var(--futuro); background:var(--futuro-tint); }
   .mood-btn[data-dir].selected .mood-name{ color:var(--futuro); }
-  .mood-btn[data-child="nico"].selected{ border-color:var(--futuro); background:var(--futuro-tint); }
-  .mood-btn[data-child="nico"].selected .mood-name{ color:var(--futuro); }
-  .mood-btn[data-child="carlota"].selected{ border-color:var(--condicional); background:var(--condicional-tint); }
-  .mood-btn[data-child="carlota"].selected .mood-name{ color:var(--condicional); }
+  .mood-btn[data-child="nino"].selected{ border-color:var(--futuro); background:var(--futuro-tint); }
+  .mood-btn[data-child="nino"].selected .mood-name{ color:var(--futuro); }
+  .mood-btn[data-child="nina"].selected{ border-color:var(--condicional); background:var(--condicional-tint); }
+  .mood-btn[data-child="nina"].selected .mood-name{ color:var(--condicional); }
 
   .error-msg{ color:var(--error); font-size:13px; text-align:center; margin:0; }
 
@@ -317,8 +317,8 @@
     </div>
 
     <div class="stat-row">
-      <div class="stat-chip"><span class="stat-num" id="home-score-nico">—</span><span class="stat-label">Nico · última nota</span></div>
-      <div class="stat-chip"><span class="stat-num" id="home-score-carlota">—</span><span class="stat-label">Carlota · última nota</span></div>
+      <div class="stat-chip"><span class="stat-num" id="home-score-nino">—</span><span class="stat-label">Niño · última nota</span></div>
+      <div class="stat-chip"><span class="stat-num" id="home-score-nina">—</span><span class="stat-label">Niña · última nota</span></div>
     </div>
 
     <div class="button-stack">
@@ -340,11 +340,11 @@
     <div class="config-block">
       <h3 class="config-title">1 · ¿A quién evalúas?</h3>
       <div class="mood-row" id="child-select-row">
-        <button type="button" class="mood-btn selected" data-child="nico">
-          <span class="mood-icon">🦊</span><span class="mood-name">Nico</span>
+        <button type="button" class="mood-btn selected" data-child="nino">
+          <span class="mood-icon">🦊</span><span class="mood-name">Niño</span>
         </button>
-        <button type="button" class="mood-btn" data-child="carlota">
-          <span class="mood-icon">🦉</span><span class="mood-name">Carlota</span>
+        <button type="button" class="mood-btn" data-child="nina">
+          <span class="mood-icon">🦉</span><span class="mood-name">Niña</span>
         </button>
       </div>
     </div>
@@ -403,7 +403,7 @@
       <div class="mini-porthole" id="mini-porthole"><span id="mini-porthole-icon">🌍</span></div>
       <div class="game-stats">
         <span id="game-progress-label">1 / 10</span>
-        <span class="game-child-pill" id="game-child-pill">Nico</span>
+        <span class="game-child-pill" id="game-child-pill">Niño</span>
       </div>
     </header>
     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -434,7 +434,7 @@
   <!-- ============ SUMMARY ============ -->
   <section class="screen" id="screen-summary">
     <header class="topbar"><h2>Resultado de la evaluación</h2></header>
-    <p class="summary-child" id="summary-child">Nico</p>
+    <p class="summary-child" id="summary-child">Niño</p>
     <div class="score-badge" id="score-badge">8,5<span>/10</span></div>
     <p class="summary-headline" id="summary-headline"></p>
     <div class="summary-stats">
@@ -454,8 +454,8 @@
       <h2>Mi diario de viaje</h2>
     </header>
     <div class="chip-row" id="progress-child-row">
-      <button class="chip" data-child="nico">Nico</button>
-      <button class="chip" data-child="carlota">Carlota</button>
+      <button class="chip" data-child="nino">Niño</button>
+      <button class="chip" data-child="nina">Niña</button>
     </div>
     <div id="progress-content"></div>
   </section>
@@ -498,20 +498,20 @@ const DIR_LABEL = {
   'es-en': {icon:'🇪🇸→🇬🇧', kicker:'Traduce en voz alta', answerLabel:'In English', promptField:'es', answerField:'en'}
 };
 
-const CHILD_NAME = {nico:'Nico', carlota:'Carlota'};
+const CHILD_NAME = {nino:'Niño', nina:'Niña'};
 
 /* ============================================================
    ESTADO
    ============================================================ */
 const state = {
   config:{
-    child:'nico',
+    child:'nino',
     direction:'en-es',
     blocks:new Set(BLOCKS.map(b=>b.id)),
     count:10
   },
-  game:{ questions:[], index:0, correct:0, phase:'answering', blockStats:{}, child:'nico', locked:false },
-  ui:{ progressChild:'nico' },
+  game:{ questions:[], index:0, correct:0, phase:'answering', blockStats:{}, child:'nino', locked:false },
+  ui:{ progressChild:'nino' },
   progreso:null,
   soundOn:true
 };
@@ -522,7 +522,7 @@ function defaultChildProgreso(){
   return { porBloque, sesiones:[] };
 }
 function defaultProgreso(){
-  return { nico: defaultChildProgreso(), carlota: defaultChildProgreso() };
+  return { nino: defaultChildProgreso(), nina: defaultChildProgreso() };
 }
 
 /* ============================================================
@@ -893,7 +893,7 @@ function sanearSesiones(lista, extra){
 }
 function sanearProgreso(raw){
   const limpio={};
-  ['nico','carlota'].forEach(c=>{
+  ['nino','nina'].forEach(c=>{
     const p=raw[c];
     limpio[c]={
       porBloque: sanearTabla(p.porBloque, BLOCKS.map(b=>b.id)),
@@ -906,12 +906,17 @@ function sanearProgreso(raw){
 async function loadProgress(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
-    state.progreso = (esObjeto(parsed) && esObjeto(parsed.nico) && esObjeto(parsed.carlota)) ? sanearProgreso(parsed) : defaultProgreso();
+    const parsed0 = raw ? JSON.parse(raw) : null;
+    // El progreso antiguo usaba otros nombres para los dos perfiles: se pasa a «nino» y «nina»
+    // respetando el orden (primer perfil = Niño, segundo = Niña), sin perder nada.
+    const k0 = esObjeto(parsed0) ? Object.keys(parsed0) : [];
+    const parsed = (k0.length === 2 && !('nino' in parsed0) && !('nina' in parsed0))
+      ? {nino: parsed0[k0[0]], nina: parsed0[k0[1]]} : parsed0;
+    state.progreso = (esObjeto(parsed) && esObjeto(parsed.nino) && esObjeto(parsed.nina)) ? sanearProgreso(parsed) : defaultProgreso();
   }catch(e){
     state.progreso = defaultProgreso();
   }
-  ['nico','carlota'].forEach(c=>{
+  ['nino','nina'].forEach(c=>{
     BLOCKS.forEach(b=>{ if(!state.progreso[c].porBloque[b.id]) state.progreso[c].porBloque[b.id]={correctas:0,total:0}; });
     if(!Array.isArray(state.progreso[c].sesiones)) state.progreso[c].sesiones=[];
   });
@@ -940,8 +945,8 @@ function bestScore(child){
 
 function renderHomeStats(){
   if(!state.progreso) return;
-  document.getElementById('home-score-nico').textContent=fmtScore(lastScore('nico'));
-  document.getElementById('home-score-carlota').textContent=fmtScore(lastScore('carlota'));
+  document.getElementById('home-score-nino').textContent=fmtScore(lastScore('nino'));
+  document.getElementById('home-score-nina').textContent=fmtScore(lastScore('nina'));
 }
 
 const DIR_ICON={'en-es':'🇬🇧→🇪🇸','es-en':'🇪🇸→🇬🇧'};

@@ -178,7 +178,9 @@ def progreso_envenenado(nota_valida):
             'correct': CARGA, 'total': CARGA_SCRIPT, 'score10': 7 if nota_valida else CARGA}]
     tabla = {'__proto__': {'x': 1}, CARGA: {'correctas': CARGA, 'total': CARGA}}
     hijo = {'porBloque': tabla, 'porTiempo': tabla, 'porItem': {CARGA: {'c': CARGA, 't': CARGA}}, 'sesiones': ses}
-    p = json.dumps({'nico': hijo, 'carlota': hijo})
+    # con la nota válida, formato actual; si no, formato antiguo (otros nombres de perfil), para
+    # comprobar también que el paso al formato nuevo no deja pasar nada
+    p = json.dumps({'nino': hijo, 'nina': hijo} if nota_valida else {'perfil_a': hijo, 'perfil_b': hijo})
     verbos = json.dumps([{'infinitive': CARGA, 'past': CARGA, 'participle': CARGA, 'meaning': CARGA, 'emoji': CARGA}])
     return {'verbs_words_6_progreso': p, 'viajapalabras_progreso': p, 'cronoverbo_progreso': p,
             'irregularVerbs_progress': verbos}
@@ -256,7 +258,7 @@ def ataques():
                                 for v in (True, False)]:
             ctx, _ = contexto(nav, sin_politica=True, extra=progreso_envenenado(nota_valida))
             pg, errores = abrir(ctx, url(n))
-            for sel in ('#btn-go-progress', '[data-child="carlota"]:visible', '[data-child="nico"]:visible', '#review-btn'):
+            for sel in ('#btn-go-progress', '[data-child="nina"]:visible', '[data-child="nino"]:visible', '#review-btn'):
                 try:
                     if pg.locator(sel).count() and pg.locator(sel).first.is_visible():
                         pg.locator(sel).first.click(timeout=1000)
